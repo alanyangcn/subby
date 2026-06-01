@@ -16,7 +16,7 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-      "database_id": "a30aa564-d388-493b-8994-23f8dfd129f5",
+      "database_id": "1ff21d24-ac3b-4c4c-9f64-e78dc439d125",
       "migrations_table": "_hub_migrations",
       "migrations_dir": ".output/server/db/migrations/sqlite/",
 		}
@@ -24,17 +24,17 @@
 	"kv_namespaces": [
 		{
 			"binding": "KV",
-      "id": "ba6f3913de344cb1a833f3cf20ba5aa8"
+      "id": "9bf2bdd86bef4d788b763f90776fb4b6"
 		},
 		{
 			"binding": "CACHE",
-      "id": "ba6f3913de344cb1a833f3cf20ba5aa8"
+      "id": "90affdadcab94ddd979ee05e461bcdab"
 		}
 	],
 	"r2_buckets": [
 		{
 			"binding": "BLOB",
-      "bucket_name": "hub-starter-p2s5"
+      "bucket_name": "subby"
 		}
 	],
 }
