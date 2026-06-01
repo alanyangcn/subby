@@ -7,7 +7,7 @@ onMounted(async () => {
 })
 
 useSeoMeta({
-  title: 'Subby - 倒数日与到期提醒',
+  title: 'Subby',
   description: '一个优雅的轻量级订阅服务和域名过期时间管理面板。',
 })
 </script>
