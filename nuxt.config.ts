@@ -5,6 +5,10 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
   ],
   devtools: { enabled: true },
+
+  css: [
+    '~/assets/css/main.css',
+  ],
   compatibilityDate: '2025-12-11',
 
   hub: {

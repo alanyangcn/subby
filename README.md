@@ -1,60 +1,70 @@
-# NuxtHub Starter Template
+# Subby - 倒数日与续期提醒网页 (NuxtHub Starter)
 
-This starter lets you get started with [NuxtHub](https://hub.nuxt.com) in seconds.
+Subby 是一个优雅且高颜值的过期日与倒数提醒网页，专为管理您的各类订阅服务（如 Netflix、Spotify 等）、域名续费、云服务器及其他定期到期事项而设计。
 
-- [Documentation](https://hub.nuxt.com)
+它基于 **Nuxt 4**、**NuxtHub (Cloudflare D1 SQL / KV)** 以及 **Drizzle ORM** 开发，不依赖任何第三方臃肿的 UI 库，纯手写 Vanilla CSS 磨砂玻璃（Glassmorphism）质感界面。
 
-## Features
+## 🌟 主要功能
 
-- Image upload with [NuxtHub Blob](https://hub.nuxt.com/docs/features/blob) from `hub:blob`
-- Save chat messages with [NuxtHub Database](https://hub.nuxt.com/docs/features/database) from `hub:db` (Drizzle ORM)
-- Save server redirects with [NuxtHub KV](https://hub.nuxt.com/docs/features/kv) from `hub:kv`
-- Cache an API response with [NuxtHub Cache](https://hub.nuxt.com/docs/features/cache)
+- 🔐 **完备的账户体系**：支持用户注册、登录、修改密码及级联物理注销账号。免除复杂的短信和邮箱验证码，只需账号密码及确认密码即可极速使用。
+- ⏰ **到期倒数日卡片**：
+  - 智能天数倒计时（剩余天数、今日到期、已过期超期）。
+  - 根据紧急程度（7天内红色、30天内黄色、安全期绿色、已过期灰色）动态上色。
+  - 环形周期进度条，直观展示本轮周期的流逝进度。
+  - 支持按分类筛选（订阅、域名、服务器、其它）及模糊检索。
+  - 支持排序切换（按最快到期、按价格高低、按首字母）。
+- 🔄 **一键快速续期**：支持对到期项目一键快速顺延一个周期（如月付自动延期1个月，年付延期1年），且如果已超期，会智能以当前时间为基准进行顺延。
+- 📉 **均摊消费分析**：
+  - **月度预估支出**：自动把所有月付和年付（折算为月）的消费进行累加，多币种独立展示（如 `¥15.00 + $2.99`）。
+  - **年度预估支出**：计算整年的累计总花销，帮助进行财务控制。
+- ☀️ **深浅色模式自适应**：支持跟随系统偏好或点击手动一键切换深浅色主题，带记忆化持久保存。
+- 📱 **完美适配移动端**：自适应各类屏幕宽度，移动端使用大面积卡片更易触控。
 
-## Setup
+## 🛠️ 本地开发
 
-Make sure to install the dependencies with [pnpm](https://pnpm.io).
+### 1. 安装依赖
+
+推荐使用 `pnpm` 包管理器：
 
 ```bash
 pnpm install
 ```
 
-## Development Server
+### 2. 数据库迁移
 
-Start the development server on `http://localhost:3000`:
+当数据库 Schema (`server/db/schema.sqlite.ts`) 发生改变时，需要运行以下指令生成迁移 SQL 文件并应用：
+
+```bash
+# 生成 SQL 迁移脚本
+npx nuxt db generate
+
+# 将迁移应用至本地数据库
+npx nuxt db migrate
+```
+
+> ⚠️ 注意：本地数据库保存在项目根目录下的 `.data` 目录中。
+
+### 3. 启动开发服务器
+
+启动后可在 `http://localhost:3000` 访问：
 
 ```bash
 pnpm dev
 ```
 
-## Production
+## 🚀 编译与部署
 
-Build the application for production:
+### 生产环境本地预览
 
 ```bash
 pnpm build
+node .output/server/index.mjs
 ```
 
-## Deploy
+### 部署至 Cloudflare
 
-### Vercel
-
-On the Vercel dashboard -> Storage, create a Turso SQLite database, Redis database, and Vercel Blob store
-
-```bash
-npm run deploy-vercel
-```
-
-Link the newly created resources to your project and re-deploy.
-
-You can also connect using your git repository to leverage Vercel's CI/CD pipeline.
-
-### Cloudflare
+执行以下命令可以将应用部署到 Cloudflare Pages 并自动生成/绑定相应的 D1 数据库：
 
 ```bash
 npm run deploy-cloudflare
 ```
-
-Wrangler will create the necessary resources on your Cloudflare account.
-
-You can also connect using your git repository to leverage Cloudflare's CI/CD pipeline.
