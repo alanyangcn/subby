@@ -36,5 +36,5 @@
 			"binding": "BLOB",
       "bucket_name": "subby"
 		}
-	],
+	],"name": "subby",
 }
